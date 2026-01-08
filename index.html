@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linktree | Thiago Oliveira</title>
+
+  <style>
+    /* ================= RESET ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    /* ============ SISTEMA DE TELAS ============ */
+    .page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 100vh;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+    }
+
+    .hidden {
+      opacity: 0;
+      transform: translateX(40px);
+      pointer-events: none;
+    }
+
+    /* ============ LINKTREE ============ */
+    #linktree {
+      background-image: url("fundo.jpg.jpg"); /* 🔁 TROQUE AQUI */
+      background-size: cover;
+      background-position: center;
+
+      position: relative;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    /* camada escura */
+    #linktree::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+    }
+
+    /* caixa central */
+    .linktree-box {
+      position: relative;
+      z-index: 1;
+
+      width: 100%;
+      max-width: 400px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* foto */
+    .perfil-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+    }
+
+    .username {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    /* botões */
+    .link {
+      width: 100%;
+      padding: 14px;
+      background: white;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .link:hover {
+      transform: scale(1.05);
+    }
+
+    /* ============ PORTFÓLIO ============ */
+    #portfolio {
+      background: white;
+      color: black;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 0 auto 40px;
+    }
+
+    section h3 {
+      margin-bottom: 12px;
+      border-left: 4px solid black;
+      padding-left: 10px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project {
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skills span {
+      background: black;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .voltar {
+      display: block;
+      margin: 40px auto 0;
+      padding: 12px 20px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========= LINKTREE ========= -->
+  <div id="linktree" class="page active">
+    <div class="linktree-box">
+
+      <img src="./imagem.png.jpeg" class="perfil-img" alt="Foto de perfil">
+
+      <p class="username">@_oliveira,_thiago</p>
+
+      <a class="link" onclick="abrirPortfolio()">📁 Meu Portfólio</a>
+      <a class="link" href="https://wa.me/5554999605431" target="_blank">📱 WhatsApp</a>
+      <a class="link" href="Currículo.pdf" target="_blank">💼 Currículo</a>
+
+    </div>
+  </div>
+
+  <!-- ========= PORTFÓLIO ========= -->
+  <div id="portfolio" class="page hidden">
+
+    <header>
+      <h2>Thiago Oliveira</h2>
+      <p>Estudante de Análise e Desenvolvimento de Sistemas</p>
+      <p>Estudante de Cybersegurity</p>
+      
+    </header>
+
+    <section>
+      <h3>Sobre mim</h3>
+      <p>
+        Sou estudante de Análise e Desenvolvimento de Sistemas,
+        focado em desenvolvimento web e buscando minha primeira
+        oportunidade na área de Dev.
+      </p>
+      <p>Sou estudante em fase de formação na área de Cybersegurança,
+        Com foco em segurança da informação, análise de vulnerabilidadese proteção de sistemas.
+        Tenho interesse em atuar na área defensiva, auxiliando na prevenção, identificação 
+        e mitigação de ameaças, 
+        sempre seguindo boas práticas de segurança.</p>
+    </section>
+
+    <section>
+      <h3>Projetos</h3>
+      <div class="projects">
+        <div class="project">
+          <h4>Página de Links</h4>
+          <p>Linktree desenvolvido com HTML e CSS.</p>
+        </div>
+        <div class="project">
+          <h4>Portfólio</h4>
+          <p>Página pessoal e apresentação profissional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Tecnologias</h3>
+      <div class="skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>CyberseguritY</span>
+        <span>GitHub</span>
+        <span>linux</span>
+        <span>python</span>
+        <span>java</span>
+        <span>C#</span>
+        
+      </div>
+    </section>
+
+    <button class="voltar" onclick="voltar()">⬅ Voltar</button>
+
+  </div>
+
+  <!-- ========= JAVASCRIPT ========= -->
+  <script>
+    function abrirPortfolio() {
+      linktree.classList.add("hidden");
+      linktree.classList.remove("active");
+      portfolio.classList.remove("hidden");
+      portfolio.classList.add("active");
+    }
+
+    function voltar() {
+      portfolio.classList.add("hidden");
+      portfolio.classList.remove("active");
+      linktree.classList.remove("hidden");
+      linktree.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
